@@ -36,7 +36,6 @@
       font-family: 'Newsreader', Georgia, serif;
     }
 
-    /* Warm beige gridded tile floor & cream upper wall */
     .office-tile-bg {
       background-color: #d8cfa8;
       background-image:
@@ -123,7 +122,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-[#f6f5f0]/95 backdrop-blur border-b border-[#e6e3d8] px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
       <button
@@ -137,7 +135,6 @@
         </svg>
       </button>
 
-      <!-- Brand Identity -->
       <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchTab('home')">
         <div class="w-8 h-8 rounded-lg bg-[#2f5241] text-white flex items-center justify-center shadow-sm border border-[#223d30] shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
@@ -158,7 +155,6 @@
       </div>
     </div>
 
-    <!-- Right Action Controls -->
     <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
       <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#e2dfd3] text-xs font-medium text-[#47524b]">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -197,24 +193,20 @@
     </div>
   </header>
 
-  <!-- Main Workspace Shell -->
   <div class="flex-1 flex relative max-w-[1600px] w-full mx-auto">
 
-    <!-- Mobile Backdrop -->
     <div
       id="sidebarBackdrop"
       class="fixed inset-0 bg-black/25 z-30 hidden lg:hidden"
       onclick="toggleMobileSidebar(false)"
     ></div>
 
-    <!-- Left Sidebar -->
     <aside
       id="leftSidebar"
       class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-[#fbfaf7] border-r border-[#e6e3d8] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out pt-14 lg:pt-0"
     >
       <div class="p-3 space-y-5 overflow-y-auto flex-1">
 
-        <!-- Navigation Tabs -->
         <nav aria-label="Primary office navigation" class="space-y-1">
           <button
             data-tab="home"
@@ -242,7 +234,7 @@
               </svg>
               <span>Inbox</span>
             </span>
-            <span id="inboxBadge" class="text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-[#e6ebe8] text-[#2f5241]">4</span>
+            <span id="inboxBadge" class="text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-[#e6ebe8] text-[#2f5241]">3</span>
           </button>
 
           <button
@@ -305,7 +297,6 @@
           </button>
         </nav>
 
-        <!-- 6 Workers Roster -->
         <div>
           <div class="px-2 mb-2 flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#7c857f]">Workers (6)</span>
@@ -322,7 +313,6 @@
 
       </div>
 
-      <!-- Sidebar Footer -->
       <div class="p-3 border-t border-[#e6e3d8] bg-[#f7f5ef] text-[11px] text-[#68726b] flex items-center justify-between">
         <a href="https://www.facebook.com/theworshiproom1" target="_blank" rel="noopener" class="font-semibold text-[#2f5241] hover:underline truncate">
           theworshiproom1
@@ -337,10 +327,8 @@
       </div>
     </aside>
 
-    <!-- Main Workspace Area -->
     <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6">
 
-      <!-- Notification Toast -->
       <div
         id="toastBanner"
         class="hidden mb-4 px-4 py-2.5 rounded-xl bg-[#2f5241] text-white text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm"
@@ -349,11 +337,9 @@
         <button type="button" onclick="hideToast()" class="text-white/80 hover:text-white ml-4 cursor-pointer">✕</button>
       </div>
 
-      <!-- ==================== TAB 1: HOME (PIXEL OFFICE FLOOR) ==================== -->
       <section id="tab-home" class="space-y-4">
         <div class="relative rounded-2xl border-2 border-[#dcd8cb] bg-[#f2efe6] p-2 sm:p-3 shadow-sm overflow-hidden">
 
-          <!-- Pixel-Art Office Floor Container -->
           <div
             id="officeFloorContainer"
             class="relative w-full h-[510px] sm:h-[560px] md:h-[600px] rounded-xl office-tile-bg border-2 border-[#7b6e59] overflow-hidden select-none shadow-inner"
@@ -374,7 +360,6 @@
           </div>
         </div>
 
-        <!-- Selected Worker Summary Bar -->
         <div id="selectedWorkerSummaryBar" class="bg-white rounded-xl border border-[#e0ddd2] p-3.5 shadow-2xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -417,7 +402,6 @@
           </p>
         </div>
 
-        <!-- Team Roster & Active Queue -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 bg-white rounded-xl border border-[#e4e1d5] p-4">
             <div class="flex items-center justify-between mb-3">
@@ -451,14 +435,13 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: INBOX (KC & EMILY) ==================== -->
       <section id="tab-inbox" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
             <div>
               <h2 class="font-serif-editorial text-xl font-bold text-[#1b241e]">Community Inbox — Kc &amp; Emily</h2>
               <p class="text-xs sm:text-sm text-[#606a63]">
-                Kc replies warmly to comments &amp; DMs on The Worship Room and escalates urgent prayer requests or partnerships to Emily.
+                Kc replies warmly to comments &amp; DMs on The Worship Room and escalates urgent prayer requests to Emily.
               </p>
             </div>
             <button
@@ -502,7 +485,6 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: AUTOMATIONS & MONITOR (CINDY) ==================== -->
       <section id="tab-automations" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
@@ -543,7 +525,6 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: MEMORY ==================== -->
       <section id="tab-memory" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
@@ -565,7 +546,6 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: STAPLER ==================== -->
       <section id="tab-stapler" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
@@ -587,18 +567,16 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: FACEBOOK PAGE API & TEST PANEL ==================== -->
       <section id="tab-facebook" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
             <div>
               <h2 class="font-serif-editorial text-xl font-bold text-[#1b241e]">The Worship Room — Facebook Page Connection</h2>
               <p class="text-xs sm:text-sm text-[#606a63]">
-                Connected to <strong>The Worship Room</strong> (Page ID <code>1368002356390419</code>) via your Vercel serverless routes (<code>/api/health</code>, <code>/api/fb/publish</code>, <code>/api/fb/reply</code>, <code>/api/fb/monitor</code>).
+                Connected to <strong>The Worship Room</strong> (Page ID <code>1368002356390419</code>) via Vercel serverless routes (<code>/api/health</code>, <code>/api/fb/publish</code>, <code>/api/fb/reply</code>, <code>/api/fb/monitor</code>).
               </p>
             </div>
 
-            <!-- Live / Demo Mode Toggle -->
             <div class="flex items-center gap-2 bg-[#f5f3ec] p-1.5 rounded-xl border border-[#e2dfd3] self-start">
               <button
                 id="modeDemoBtn"
@@ -620,7 +598,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Left: Vercel Backend Config -->
             <div class="lg:col-span-5 space-y-4 p-4 rounded-xl bg-[#faf9f4] border border-[#e6e3d8]">
               <h3 class="text-sm font-bold text-[#1b241e]">1. Vercel Serverless Endpoint</h3>
               <p class="text-xs text-[#5d6760] leading-relaxed">
@@ -664,7 +641,6 @@
               </div>
             </div>
 
-            <!-- Right: Publish / Schedule Composer -->
             <form id="fbTestPublishForm" class="lg:col-span-7 space-y-4 p-4 rounded-xl bg-[#fcfbf8] border border-[#e6e3d8]">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-sm font-bold text-[#1b241e]">2. Publish or Schedule to The Worship Room</h3>
@@ -728,7 +704,6 @@
             </form>
           </div>
 
-          <!-- API Response & Activity Console -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-sm font-bold text-[#1b241e]">Facebook API &amp; Test Log</h3>
@@ -751,7 +726,6 @@
     </main>
   </div>
 
-  <!-- ==================== ASSIGN A JOB MODAL ==================== -->
   <div
     id="assignJobModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-[1px] p-4"
@@ -856,9 +830,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // WORSHIP CONTENT PRESETS FOR THE WORSHIP ROOM
-    // =========================================================================
     const worshipDrafts = [
       "\"Be still, and know that I am God.\" — Psalm 46:10\n\nBefore the noise of today rushes in, take sixty quiet seconds to breathe, surrender your worries, and rest in His presence.\n\nWhat are you trusting God with today? Drop a word or prayer request below so we can stand with you.\n\n#TheWorshipRoom #MorningDevotional #Psalm4610 #DailyScripture #PrayerAndWorship #FaithOverFear",
       "Midday Pause for Peace\n\nIf your heart feels heavy or stretched thin today, remember you do not carry it alone. We are praying for strength, clarity, and deep peace over every home connected to The Worship Room.\n\nType \"AMEN\" or share how we can pray for you in the comments.\n\n#TheWorshipRoom #MiddayPrayer #ChristianEncouragement #PrayTogether #PeaceInChrist",
@@ -866,9 +837,6 @@
     ];
     let worshipDraftIdx = 0;
 
-    // =========================================================================
-    // WORKER ROSTER: EMILY, EUMI, JERRY, ROMEL, KC & CINDY
-    // =========================================================================
     const initialWorkers = [
       {
         id: 'emily',
@@ -1094,17 +1062,11 @@
       ]
     };
 
-    // =========================================================================
-    // HELPER: SAME-ORIGIN VERCEL ROUTE RESOLVER
-    // =========================================================================
     function getApiUrl(routePath) {
       const customBase = (document.getElementById('backendUrlInput')?.value.trim() || state.backendUrl || '').replace(/\/+$/, '');
       return customBase ? `${customBase}${routePath}` : routePath;
     }
 
-    // =========================================================================
-    // PIXEL AVATAR & OFFICE FLOOR RENDERING
-    // =========================================================================
     function createPixelAvatarSVG(agent, size = 38) {
       const { hair, skin, shirt, pants, accent } = agent.palette;
       return `
@@ -1407,9 +1369,6 @@
 
     setInterval(stepAgentMovement, 80);
 
-    // =========================================================================
-    // RENDERING HELPERS
-    // =========================================================================
     function getWorker(id) {
       return state.agents.find(a => a.id === id) || state.agents[0];
     }
@@ -1668,9 +1627,6 @@
       renderStaplerTab();
     }
 
-    // =========================================================================
-    // NAVIGATION, JOB ASSIGNMENT & VERCEL FACEBOOK API CONSOLE
-    // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
       ['home', 'inbox', 'automations', 'memory', 'stapler', 'facebook'].forEach(t => {
@@ -2047,7 +2003,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Wire events
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       const closed = document.getElementById('leftSidebar').classList.contains('-translate-x-full');
       toggleMobileSidebar(closed);
