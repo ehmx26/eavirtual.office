@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA Virtual Office — The Worship Room AI Workspace</title>
+  <style>
+    :root {
+      --bg-cream: #faf6ee;
+      --bg-panel: #fffdf9;
+      --ink: #221d18;
+      --muted: #6e6459;
+      --border: #dfd5c5;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --gold: #d97706;
+      --green: #15803d;
+      --red: #b91c1c;
+      --tile-a: #e8decb;
+      --tile-b: #dfd3bd;
+      --wall: #f4ecdc;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink);
+    }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: #1e1829;
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #7c3aed, #d97706);
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      font-size: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #d6cdea;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #fef3c7;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    /* Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      min-height: calc(100vh - 67px);
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    aside {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-btn:hover { background: #f5efe4; }
+    .nav-btn.active {
+      background: #ede9fe;
+      color: var(--accent-dark);
+      border-color: #c4b5fd;
+    }
+    .nav-sub {
+      margin-top: auto;
+      padding: 12px;
+      background: #f9f3e8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .nav-sub a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 18px 22px 32px;
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .section-head p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Pixel-Art Office Floor */
+    #officeFloorContainer {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      border: 3px solid #5c4938;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(34, 29, 24, 0.12);
+      background-color: var(--tile-a);
+      background-image:
+        linear-gradient(45deg, var(--tile-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--tile-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--tile-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--tile-b) 75%);
+      background-size: 48px 48px;
+      background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+      image-rendering: pixelated;
+    }
+
+    /* Upper Wall & Architectural Props */
+    .office-wall {
+      position: relative;
+      height: 112px;
+      background: var(--wall);
+      border-bottom: 5px solid #8c735b;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 18px;
+    }
+    .sky-window {
+      width: 86px;
+      height: 58px;
+      background: linear-gradient(180deg, #93c5fd 0%, #bae6fd 100%);
+      border: 4px solid #475569;
+      position: relative;
+      box-shadow: inset 0 -4px 0 rgba(255,255,255,0.45);
+    }
+    .sky-window::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 22px;
+      height: 8px;
+      background: #fff;
+      box-shadow: 6px -4px 0 #fff, 34px 10px 0 #fff;
+    }
+    .office-door {
+      width: 58px;
+      height: 88px;
+      background: #9a7452;
+      border: 4px solid #3f2e21;
+      border-bottom: none;
+      align-self: flex-end;
+      position: relative;
+    }
+    .office-door::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      top: 42px;
+      width: 6px;
+      height: 6px;
+      background: #fbbf24;
+    }
+    .whiteboard {
+      width: 110px;
+      height: 62px;
+      background: #ffffff;
+      border: 4px solid #94a3b8;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .wb-line { height: 4px; border-radius: 2px; }
+    .bookshelf {
+      width: 78px;
+      height: 64px;
+      background: #78553a;
+      border: 4px solid #3f2e21;
+      align-self: flex-end;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+    }
+    .shelf-row {
+      display: flex;
+      gap: 3px;
+      align-items: flex-end;
+      background: #543a26;
+      padding: 0 2px;
+    }
+    .book { width: 7px; height: 18px; }
+
+    /* Floor Furniture Zones */
+    .manager-glass {
+      position: absolute;
+      top: 112px;
+      right: 0;
+      width: 245px;
+      height: 175px;
+      border-left: 5px solid #93c5fd;
+      border-bottom: 5px solid #93c5fd;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .zone-tag {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #1e3a8a;
+      background: rgba(255,255,255,0.75);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .lounge-rug {
+      position: absolute;
+      left: 24px;
+      bottom: 48px;
+      width: 155px;
+      height: 128px;
+      background: repeating-linear-gradient(
+        90deg,
+        #facc15 0px,
+        #facc15 10px,
+        #eab308 10px,
+        #eab308 20px
+      );
+      border: 4px solid #ca8a04;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 12px;
+    }
+    .cushion {
+      width: 26px;
+      height: 20px;
+      background: #f472b6;
+      border: 3px solid #831843;
+      border-radius: 4px;
+    }
+    .blue-sofa {
+      position: absolute;
+      left: 34px;
+      bottom: 16px;
+      width: 135px;
+      height: 26px;
+      background: #3b82f6;
+      border: 3px solid #1e3a8a;
+      border-radius: 4px;
+    }
+    .water-cooler {
+      position: absolute;
+      left: 18px;
+      top: 195px;
+      width: 28px;
+      height: 52px;
+      background: #f8fafc;
+      border: 3px solid #334155;
+    }
+    .water-cooler::before {
+      content: "";
+      display: block;
+      height: 22px;
+      background: #7dd3fc;
+      border-bottom: 3px solid #334155;
+    }
+    .arcade-cab {
+      position: absolute;
+      left: 16px;
+      top: 270px;
+      width: 34px;
+      height: 62px;
+      background: #311042;
+      border: 3px solid #18181b;
+    }
+    .arcade-cab::before {
+      content: "";
+      display: block;
+      margin: 6px auto 0;
+      width: 20px;
+      height: 18px;
+      background: #38bdf8;
+      border: 2px solid #f472b6;
+    }
+    .conf-table {
+      position: absolute;
+      right: 54px;
+      bottom: 34px;
+      width: 165px;
+      height: 62px;
+      background: #f1f5f9;
+      border: 4px solid #475569;
+      box-shadow:
+        -36px -14px 0 -18px #334155,
+        0px -14px 0 -18px #334155,
+        36px -14px 0 -18px #334155,
+        -36px 14px 0 -18px #334155,
+        0px 14px 0 -18px #334155,
+        36px 14px 0 -18px #334155;
+    }
+    .plant {
+      position: absolute;
+      width: 26px;
+      height: 36px;
+      pointer-events: none;
+    }
+    .plant::before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 20px;
+      background: #22c55e;
+      border: 3px solid #14532d;
+      border-radius: 6px;
+    }
+    .plant::after {
+      content: "";
+      display: block;
+      margin: -2px auto 0;
+      width: 16px;
+      height: 14px;
+      background: #b45309;
+      border: 3px solid #451a03;
+    }
+
+    /* Worker Stations */
+    .worker-station {
+      position: absolute;
+      width: 158px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      z-index: 4;
+    }
+    .worker-station:hover { transform: translateY(-3px); }
+
+    .pixel-avatar {
+      width: 34px;
+      height: 44px;
+      position: relative;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+    .av-hair {
+      width: 26px;
+      height: 11px;
+      margin: 0 auto;
+      border: 2px solid #1f1916;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+    }
+    .av-head {
+      width: 24px;
+      height: 15px;
+      margin: 0 auto;
+      background: #f5cba7;
+      border: 2px solid #1f1916;
+      position: relative;
+    }
+    .av-head::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 3px;
+      height: 3px;
+      background: #1f1916;
+      box-shadow: 9px 0 0 #1f1916;
+    }
+    .av-body {
+      width: 28px;
+      height: 15px;
+      margin: 0 auto;
+      border: 2px solid #1f1916;
+      border-top: none;
+    }
+
+    .pixel-desk {
+      width: 96px;
+      height: 32px;
+      background: #a47551;
+      border: 3px solid #3f2e21;
+      position: relative;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.16);
+    }
+    .pixel-monitor {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 20px;
+      background: #1e293b;
+      border: 3px solid #0f172a;
+    }
+    .pixel-monitor::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: #bae6fd;
+    }
+
+    .station-label {
+      margin-top: 5px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 2px solid #3f2e21;
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      width: 100%;
+    }
+    .station-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e1829;
+      line-height: 1.2;
+    }
+    .station-title {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #5b21b6;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .station-status {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Cards & Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 10px 0 4px;
+      color: var(--muted);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 118px; resize: vertical; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f5efe4; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .log-item {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .badge-mini {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ede9fe;
+      color: var(--accent-dark);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">EA OFFICE</div>
+      <div>
+        <h1>EA Virtual Office — The Worship Room</h1>
+        <p>Page ID: 1368002356390419 • Human-in-the-Loop AI Social Media Team</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill"><span class="dot" id="connDot"></span><span id="connStatusText">Vercel API Ready</span></span>
+      <button class="btn btn-gold" onclick="switchView('facebook')">Open Facebook Publisher</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <button class="nav-btn active" data-view="office" onclick="switchView('office')">
+        <span>Office Floor</span><span>6 Agents</span>
+      </button>
+      <button class="nav-btn" data-view="facebook" onclick="switchView('facebook')">
+        <span>Facebook Publishing</span><span>Live</span>
+      </button>
+      <button class="nav-btn" data-view="community" onclick="switchView('community')">
+        <span>Kc Community Care</span><span>Replies</span>
+      </button>
+      <button class="nav-btn" data-view="monitor" onclick="switchView('monitor')">
+        <span>Cindy Daily Monitor</span><span>Feed</span>
+      </button>
+
+      <div class="nav-sub">
+        <strong>Connected Page:</strong><br />
+        <a href="https://www.facebook.com/theworshiproom1" target="_blank" rel="noopener">facebook.com/theworshiproom1</a><br /><br />
+        <strong>Approval Rule:</strong><br />
+        Eumi, Jerry &amp; Romel draft → Emily approves → Cindy publishes → Kc handles comments.
+      </div>
+    </aside>
+
+    <main>
+      <!-- VIEW 1: PIXEL OFFICE FLOOR -->
+      <section id="view-office" class="view active">
+        <div class="section-head">
+          <div>
+            <h2>EA Virtual Office Floorplan</h2>
+            <p>Click any team member station to jump directly into their active task for The Worship Room.</p>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="runWorshipPipeline()">Run Morning Worship Draft Pipeline</button>
+          </div>
+        </div>
+
+        <div id="officeFloorContainer">
+          <!-- Upper Wall -->
+          <div class="office-wall">
+            <div class="sky-window"></div>
+            <div class="office-door"></div>
+            <div class="sky-window"></div>
+            <div class="whiteboard">
+              <div class="wb-line" style="width:70%; background:#3b82f6;"></div>
+              <div class="wb-line" style="width:90%; background:#ec4899;"></div>
+              <div class="wb-line" style="width:55%; background:#22c55e;"></div>
+            </div>
+            <div class="sky-window"></div>
+            <div class="bookshelf">
+              <div class="shelf-row">
+                <div class="book" style="background:#ef4444;"></div>
+                <div class="book" style="background:#3b82f6;"></div>
+                <div class="book" style="background:#eab308;"></div>
+                <div class="book" style="background:#22c55e;"></div>
+                <div class="book" style="background:#a855f7;"></div>
+              </div>
+              <div class="shelf-row">
+                <div class="book" style="background:#06b6d4;"></div>
+                <div class="book" style="background:#f97316;"></div>
+                <div class="book" style="background:#ec4899;"></div>
+                <div class="book" style="background:#10b981;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glass Manager Office & Props -->
+          <div class="manager-glass"><span class="zone-tag">Manager's Office</span></div>
+          <div class="water-cooler" title="Water Cooler"></div>
+          <div class="arcade-cab" title="Break Corner"></div>
+          <div class="lounge-rug">
+            <div class="cushion"></div>
+            <div class="cushion"></div>
+          </div>
+          <div class="blue-sofa"></div>
+          <div class="conf-table"></div>
+
+          <div class="plant" style="left:16px; top:124px;"></div>
+          <div class="plant" style="left:16px; bottom:14px;"></div>
+          <div class="plant" style="left:184px; bottom:14px;"></div>
+          <div class="plant" style="right:16px; bottom:14px;"></div>
+
+          <!-- 1. EMILY — Social Media Manager (Glass Office) -->
+          <div class="worker-station" style="right:42px; top:142px;" onclick="switchView('facebook')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#2c1b12;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#7c3aed;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Emily</span>
+              <span class="station-title">Social Media Manager</span>
+              <span class="station-status">Approving Queue</span>
+            </div>
+          </div>
+
+          <!-- 2. EUMI — Content Creator -->
+          <div class="worker-station" style="left:215px; top:150px;" onclick="switchView('facebook')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#4a2c18;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#ec4899;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Eumi</span>
+              <span class="station-title">Content Creator</span>
+              <span class="station-status">Scripture &amp; Worship</span>
+            </div>
+          </div>
+
+          <!-- 3. JERRY — Media Editor -->
+          <div class="worker-station" style="left:405px; top:150px;" onclick="switchView('facebook')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#1e293b;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#2563eb;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Jerry</span>
+              <span class="station-title">Media Editor</span>
+              <span class="station-status">Quote Visuals</span>
+            </div>
+          </div>
+
+          <!-- 4. ROMEL — Caption & Hashtag Writer -->
+          <div class="worker-station" style="left:215px; top:325px;" onclick="switchView('facebook')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#3f2e21;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#d97706;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Romel</span>
+              <span class="station-title">Caption &amp; Hashtag Writer</span>
+              <span class="station-status">Writing Prompts</span>
+            </div>
+          </div>
+
+          <!-- 5. KC — Community & Inbox Agent -->
+          <div class="worker-station" style="left:405px; top:325px;" onclick="switchView('community')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#5c3a21;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#0d9488;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Kc</span>
+              <span class="station-title">Community &amp; Inbox Agent</span>
+              <span class="station-status">Monitoring Comments</span>
+            </div>
+          </div>
+
+          <!-- 6. CINDY — Publisher & Daily Monitor -->
+          <div class="worker-station" style="left:595px; top:325px;" onclick="switchView('monitor')">
+            <div class="pixel-avatar">
+              <div class="av-hair" style="background:#78350f;"></div>
+              <div class="av-head"></div>
+              <div class="av-body" style="background:#15803d;"></div>
+            </div>
+            <div class="pixel-desk"><div class="pixel-monitor"></div></div>
+            <div class="station-label">
+              <span class="station-name">Cindy</span>
+              <span class="station-title">Publisher &amp; Daily Monitor</span>
+              <span class="station-status">Ready to Publish</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FACEBOOK PUBLISHING -->
+      <section id="view-facebook" class="view">
+        <div class="section-head">
+          <div>
+            <h2>The Worship Room — Content Studio &amp; Publisher</h2>
+            <p>Generate a worship reflection with Eumi &amp; Romel, verify connection, and let Cindy publish to Facebook.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Connection &amp; Mode</h3>
+            <label for="apiBaseInput">Backend Base URL (Leave blank on Vercel for same-origin <code>/api/*</code>)</label>
+            <input id="apiBaseInput" type="text" placeholder="Same-origin (/api/health)" />
+
+            <label for="modeSelect">Workspace Mode</label>
+            <select id="modeSelect">
+              <option value="live" selected>Live Backend Mode (Connected to The Worship Room)</option>
+              <option value="demo">Demo Mode (Local Preview Only)</option>
+            </select>
+
+            <div class="btn-row">
+              <button class="btn" onclick="saveApiConfig()">Save Settings</button>
+              <button class="btn btn-primary" onclick="testHealth()">Test /api/health</button>
+            </div>
+            <div id="healthOutput" class="status-box">Click "Test /api/health" to verify your Vercel environment variables.</div>
+          </div>
+
+          <div class="card">
+            <h3>2. Draft &amp; Publish Post (Emily Approval → Cindy Publish)</h3>
+            <label for="presetSelect">The Worship Room Content Presets (Eumi + Romel)</label>
+            <select id="presetSelect" onchange="applyWorshipPreset()">
+              <option value="morning">Morning Scripture &amp; Stillness (Psalm 46:10)</option>
+              <option value="prayer">Midday Prayer &amp; Peace Check-in</option>
+              <option value="evening">Evening Worship &amp; Gratitude Reflection</option>
+              <option value="sunday">Sunday Gathering &amp; Praise Invitation</option>
+            </select>
+
+            <label for="postMessage">Post Caption &amp; Hashtags</label>
+            <textarea id="postMessage"></textarea>
+
+            <label for="imageUrl">Optional Public Image URL (Jerry's Graphic Card)</label>
+            <input id="imageUrl" type="url" placeholder="https://... (optional public HTTPS image URL)" />
+
+            <label for="scheduleTime">Optional Schedule Time (Leave empty to publish immediately; must be 10+ mins ahead)</label>
+            <input id="scheduleTime" type="datetime-local" />
+
+            <div class="btn-row">
+              <button class="btn" onclick="applyWorshipPreset()">Refresh Draft</button>
+              <button class="btn btn-primary" onclick="publishToFacebook()">Approve &amp; Publish to The Worship Room</button>
+            </div>
+            <div id="publishOutput" class="status-box">Ready when you are.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: KC COMMUNITY CARE -->
+      <section id="view-community" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Kc — Community Replies &amp; Prayer Escalation</h2>
+            <p>Send gentle, encouraging comment replies or Messenger responses approved by Emily.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:680px;">
+          <h3>Reply to a Comment or Messenger User</h3>
+          <label for="replyType">Reply Target Type</label>
+          <select id="replyType">
+            <option value="comment">Facebook Page Comment (commentId)</option>
+            <option value="message">Messenger DM (recipientId / PSID)</option>
+          </select>
+
+          <label for="targetId">Comment ID or Recipient PSID</label>
+          <input id="targetId" type="text" placeholder="e.g., 1368002356390419_1234567890" />
+
+          <label for="replyTemplate">Kc's Gentle Reply Templates</label>
+          <select id="replyTemplate" onchange="applyReplyTemplate()">
+            <option value="amen">Warm Blessing &amp; Amen</option>
+            <option value="prayer">Standing in Prayer Together</option>
+            <option value="welcome">Welcome to The Worship Room</option>
+          </select>
+
+          <label for="replyMessage">Reply Message</label>
+          <textarea id="replyMessage" style="min-height:90px;"></textarea>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="sendCommunityReply()">Send Approved Reply via Kc</button>
+          </div>
+          <div id="replyOutput" class="status-box">Awaiting target ID and message.</div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CINDY DAILY MONITOR -->
+      <section id="view-monitor" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Cindy — Live Feed &amp; Engagement Monitor</h2>
+            <p>Pulls the latest published posts, reactions, and comment counts directly from The Worship Room.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadPageMonitor()">Refresh Live Page Feed</button>
+        </div>
+
+        <div class="card">
+          <div id="monitorList">Click "Refresh Live Page Feed" to fetch recent posts from The Worship Room.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const WORSHIP_PRESETS = {
+      morning:
+        "\"Be still, and know that I am God.\" — Psalm 46:10\n\nBefore the noise of today rushes in, take sixty quiet seconds to breathe, surrender your worries, and rest in His presence.\n\nWhat are you trusting God with this morning? Drop a word or prayer request below so we can stand with you.\n\n#TheWorshipRoom #MorningDevotional #Psalm4610 #DailyScripture #PrayerAndWorship #FaithOverFear",
+      prayer:
+        "Midday Pause for Peace\n\nIf your heart feels heavy or stretched thin today, remember you do not carry it alone. We are praying for strength, clarity, and deep peace over every home connected to The Worship Room today.\n\nType \"AMEN\" or share how we can pray for you in the comments.\n\n#TheWorshipRoom #MiddayPrayer #ChristianEncouragement #PrayTogether #PeaceInChrist",
+      evening:
+        "Evening Worship & Gratitude\n\nAs the day winds down, thank Him for the grace that carried you through every unseen moment.\n\nLord, quiet our minds tonight, renew our strength, and fill our homes with Your peace.\n\n#TheWorshipRoom #EveningPrayer #WorshipNight #GratefulHeart #RestInHim",
+      sunday:
+        "Enter His gates with thanksgiving and His courts with praise!\n\nWhether you are worshiping with your local church family or joining online from home, may your heart encounter His goodness today.\n\n#TheWorshipRoom #SundayWorship #PraiseAndWorship #ChurchFamily #JesusIsLord"
+    };
+
+    const REPLY_TEMPLATES = {
+      amen: "Amen! Thank you for worshiping and sharing with us today. Praying God's peace and favor over you and your family.",
+      prayer: "We are standing with you in prayer right now. May the Lord surround you with His comfort, strength, and peace today.",
+      welcome: "Welcome to The Worship Room! We are so glad you are here—feel free to share any prayer requests anytime."
+    };
+
+    function getApiBase() {
+      const saved = localStorage.getItem("ea_office_api_base");
+      const val = (saved !== null ? saved : document.getElementById("apiBaseInput").value).trim();
+      return val.replace(/\/+$/, "");
+    }
+
+    function apiUrl(path) {
+      const base = getApiBase();
+      return base ? `${base}${path}` : path;
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const target = document.getElementById(`view-${name}`);
+      const btn = document.querySelector(`.nav-btn[data-view="${name}"]`);
+      if (target) target.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function applyWorshipPreset() {
+      const key = document.getElementById("presetSelect").value;
+      document.getElementById("postMessage").value = WORSHIP_PRESETS[key] || WORSHIP_PRESETS.morning;
+    }
+
+    function applyReplyTemplate() {
+      const key = document.getElementById("replyTemplate").value;
+      document.getElementById("replyMessage").value = REPLY_TEMPLATES[key] || REPLY_TEMPLATES.amen;
+    }
+
+    function runWorshipPipeline() {
+      applyWorshipPreset();
+      switchView("facebook");
+      document.getElementById("publishOutput").textContent =
+        "Eumi selected the scripture focus, Romel formatted the caption & hashtags, and the draft is ready for Emily's approval.";
+    }
+
+    function saveApiConfig() {
+      const val = document.getElementById("apiBaseInput").value.trim();
+      localStorage.setItem("ea_office_api_base", val);
+      document.getElementById("healthOutput").textContent =
+        `Saved Backend Base URL: ${val || "Same-origin (/api/*)"}`;
+    }
+
+    async function testHealth() {
+      const out = document.getElementById("healthOutput");
+      out.textContent = "Checking /api/health...";
+      try {
+        const res = await fetch(apiUrl("/api/health"));
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        const dot = document.getElementById("connDot");
+        const label = document.getElementById("connStatusText");
+        if (data.ok && data.pageConfigured) {
+          dot.style.background = "#22c55e";
+          label.textContent = `Connected • Page ${data.pageId}`;
+        } else {
+          dot.style.background = "#f59e0b";
+          label.textContent = "API Reachable • Check Env Vars";
+        }
+      } catch (err) {
+        document.getElementById("connDot").style.background = "#ef4444";
+        document.getElementById("connStatusText").textContent = "Offline / Check URL";
+        out.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    async function publishToFacebook() {
+      const mode = document.getElementById("modeSelect").value;
+      const message = document.getElementById("postMessage").value.trim();
+      const imageUrl = document.getElementById("imageUrl").value.trim();
+      const scheduleRaw = document.getElementById("scheduleTime").value;
+      const out = document.getElementById("publishOutput");
+
+      if (!message) {
+        out.textContent = "Please enter a post message first.";
+        return;
+      }
+
+      let scheduledPublishTime = null;
+      if (scheduleRaw) {
+        scheduledPublishTime = Math.floor(new Date(scheduleRaw).getTime() / 1000);
+      }
+
+      if (mode === "demo") {
+        out.textContent = `[DEMO MODE] Cindy simulated publishing to The Worship Room:\n\n${message}`;
+        return;
+      }
+
+      out.textContent = "Cindy is sending the approved post to The Worship Room...";
+      try {
+        const res = await fetch(apiUrl("/api/fb/publish"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, imageUrl: imageUrl || undefined, scheduledPublishTime })
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = `Publish failed: ${err.message}`;
+      }
+    }
+
+    async function sendCommunityReply() {
+      const mode = document.getElementById("modeSelect").value;
+      const type = document.getElementById("replyType").value;
+      const target = document.getElementById("targetId").value.trim();
+      const message = document.getElementById("replyMessage").value.trim();
+      const out = document.getElementById("replyOutput");
+
+      if (!target || !message) {
+        out.textContent = "Please provide both the Comment/Recipient ID and reply message.";
+        return;
+      }
+
+      if (mode === "demo") {
+        out.textContent = `[DEMO MODE] Kc simulated replying to ${target}:\n\n${message}`;
+        return;
+      }
+
+      out.textContent = "Kc is sending the approved reply...";
+      const payload = type === "comment"
+        ? { commentId: target, message }
+        : { recipientId: target, message };
+
+      try {
+        const res = await fetch(apiUrl("/api/fb/reply"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = `Reply failed: ${err.message}`;
+      }
+    }
+
+    async function loadPageMonitor() {
+      const list = document.getElementById("monitorList");
+      list.textContent = "Cindy is fetching recent posts from The Worship Room...";
+      try {
+        const res = await fetch(apiUrl("/api/fb/monitor"));
+        const data = await res.json();
+        if (!data.ok) {
+          list.textContent = JSON.stringify(data, null, 2);
+          return;
+        }
+        if (!data.posts || !data.posts.length) {
+          list.textContent = "No posts returned yet.";
+          return;
+        }
+        list.innerHTML = data.posts.map(p => {
+          const reactions = p.reactions?.summary?.total_count ?? 0;
+          const comments = p.comments?.summary?.total_count ?? 0;
+          const text = (p.message || "(Media / Link post)").replace(/</g, "&lt;");
+          return `
+            <div class="log-item">
+              <div>
+                <span class="badge-mini">ID: ${p.id}</span>
+                <span class="badge-mini">Reactions: ${reactions}</span>
+                <span class="badge-mini">Comments: ${comments}</span>
+                <small style="color:#6e6459;">${new Date(p.created_time).toLocaleString()}</small>
+              </div>
+              <p style="margin:6px 0 0; white-space:pre-wrap;">${text}</p>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        list.textContent = `Monitor failed: ${err.message}`;
+      }
+    }
+
+    // Initialize defaults
+    (function init() {
+      const saved = localStorage.getItem("ea_office_api_base");
+      if (saved) document.getElementById("apiBaseInput").value = saved;
+      applyWorshipPreset();
+      applyReplyTemplate();
+    })();
+  </script>
+</body>
+</html>
